@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'wouter'
 import { motion } from 'framer-motion'
-import { Search, Clock, TrendingUp } from 'lucide-react'
+import { Clock, TrendingUp } from 'lucide-react'
 import SearchBar from '../components/search-bar.tsx'
 
 const POPULAR_USERS = ['torvalds', 'gaearon', 'tj', 'yyx990803']
