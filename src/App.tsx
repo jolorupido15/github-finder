@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Router, Route, Switch } from 'wouter'
+import { Toaster } from 'sonner'
 import Home from './pages/home'
 import Profile from './pages/profile'
+import Compare from './pages/compare'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,8 +21,10 @@ export default function App() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/user/:username" component={Profile} />
+          <Route path="/compare" component={Compare} />
         </Switch>
       </Router>
+      <Toaster />
     </QueryClientProvider>
   )
 }

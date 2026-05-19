@@ -41,12 +41,33 @@ export interface GithubRepo {
   language: string | null
   stargazers_count: number
   forks_count: number
+  forks: number
+  updated_at: string
   html_url: string
 }
 
 export interface GithubOrg {
   login: string
   avatar_url: string
+}
+
+export interface GitHubFollower {
+  login: string
+  id: number
+  avatar_url: string
+  html_url: string
+}
+
+export interface GitHubStarredRepo {
+  id: number
+  name: string
+  full_name: string
+  html_url: string
+  description: string | null
+  language: string | null
+  stargazers_count: number
+  forks_count: number
+  owner: { login: string; avatar_url: string }
 }
 
 export async function fetchUser(username: string): Promise<GithubUser> {
@@ -68,5 +89,29 @@ export async function fetchRepos(username: string): Promise<GithubRepo[]> {
 export async function fetchOrgs(username: string): Promise<GithubOrg[]> {
   const res = await fetch(`https://api.github.com/users/${username}/orgs`)
   if (!res.ok) throw new Error('Failed to fetch orgs')
+  return res.json()
+}
+
+export async function fetchFollowers(username: string): Promise<GitHubFollower[]> {
+  const res = await fetch(
+    `https://api.github.com/users/${username}/followers?per_page=30`
+  )
+  if (!res.ok) throw new Error('Failed to fetch followers')
+  return res.json()
+}
+
+export async function fetchFollowing(username: string): Promise<GitHubFollower[]> {
+  const res = await fetch(
+    `https://api.github.com/users/${username}/following?per_page=30`
+  )
+  if (!res.ok) throw new Error('Failed to fetch following')
+  return res.json()
+}
+
+export async function fetchStarred(username: string): Promise<GitHubStarredRepo[]> {
+  const res = await fetch(
+    `https://api.github.com/users/${username}/starred?per_page=20&sort=created`
+  )
+  if (!res.ok) throw new Error('Failed to fetch starred')
   return res.json()
 }
