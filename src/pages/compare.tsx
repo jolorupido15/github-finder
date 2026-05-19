@@ -3,7 +3,7 @@ import { Link } from 'wouter'
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
 import { Search, ArrowLeft } from 'lucide-react'
-import { fetchUser, fetchRepos, LANGUAGE_COLORS } from '../lib/github'
+import { fetchUser, fetchRepos } from '../lib/github'
 import LanguageBar from '../components/language-bar'
 
 function ProfileColumn({ username }: { username: string }) {
