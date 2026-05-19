@@ -66,21 +66,6 @@ export default function Profile() {
 
   if (userQuery.isSuccess) saveRecent(username!)
 
-  if (userQuery.isError) {
-    const msg = (userQuery.error as Error).message
-    return (
-      <div className="min-h-screen bg-[#0d1117] text-white flex flex-col items-center justify-center gap-4">
-        <span className="text-6xl">404</span>
-        <p className="text-gray-400">{msg}</p>
-        <button
-          onClick={() => navigate('/')}
-          className="text-green-400 hover:text-green-300 flex items-center gap-2"
-        >
-          <ArrowLeft size={16} /> Back to search
-        </button>
-      </div>
-    )
-  }
 
   const user = userQuery.data
   const repos = reposQuery.data || []
@@ -106,10 +91,25 @@ export default function Profile() {
   }, [repos, search, langFilter, sortBy])
 
   function handleShare() {
-    navigator.clipboard.writeText(window.location.href)
-    toast('Link copied to clipboard!')
-  }
+  navigator.clipboard.writeText(window.location.href)
+  toast('Link copied to clipboard!')
+}
 
+if (userQuery.isError) {
+  const msg = (userQuery.error as Error).message
+  return (
+    <div className="min-h-screen bg-[#0d1117] text-white flex flex-col items-center justify-center gap-4">
+      <span className="text-6xl">404</span>
+      <p className="text-gray-400">{msg}</p>
+      <button
+        onClick={() => navigate('/')}
+        className="text-green-400 hover:text-green-300 flex items-center gap-2"
+      >
+        <ArrowLeft size={16} /> Back to search
+      </button>
+    </div>
+  )
+}
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -118,8 +118,6 @@ export default function Profile() {
       className="min-h-screen bg-[#0d1117] text-white px-4 py-8 overflow-x-hidden"
     >
       <div className="max-w-5xl mx-auto">
-
-        {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={() => navigate('/')}
@@ -127,22 +125,17 @@ export default function Profile() {
           >
             <ArrowLeft size={16} /> Back to search
           </button>
-          <Link href="/compare">
-            <a className="font-mono text-xs text-gray-500 hover:text-green-400 transition-colors">
-              Compare Profiles
-            </a>
-          </Link>
+         <Link href="/compare" className="font-mono text-xs text-gray-500 hover:text-green-400 transition-colors">
+  Compare Profiles
+        </Link>
         </div>
 
         <div className="flex flex-col md:flex-row gap-8">
-
-          {/* Sidebar */}
           <div className="w-full md:w-64 flex flex-col gap-4 shrink-0">
             {userQuery.isLoading
               ? <div className="w-48 h-48 bg-gray-800 rounded-full animate-pulse" />
               : <img src={user?.avatar_url} alt={user?.login} className="w-48 h-48 rounded-full border-2 border-gray-700" />
             }
-
             {userQuery.isLoading
               ? (
                 <div className="flex flex-col gap-2">
@@ -213,7 +206,6 @@ export default function Profile() {
             )}
           </div>
 
-          {/* Main Content */}
           <div className="flex-1 flex flex-col gap-6 min-w-0">
             {repos.length > 0 && <LanguageBar repos={repos} />}
 
@@ -233,7 +225,6 @@ export default function Profile() {
                 </TabsTrigger>
               </TabsList>
 
-              {/* Repos Tab */}
               <TabsContent value="repos" className="mt-4">
                 <div className="flex flex-wrap gap-2 mb-4">
                   <div className="relative flex-1 min-w-40">
@@ -284,7 +275,6 @@ export default function Profile() {
                 </div>
               </TabsContent>
 
-              {/* Starred Tab */}
               <TabsContent value="starred" className="mt-4">
                 {starredQuery.isLoading
                   ? <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -323,7 +313,6 @@ export default function Profile() {
                 }
               </TabsContent>
 
-              {/* Followers Tab */}
               <TabsContent value="followers" className="mt-4">
                 {followersQuery.isLoading
                   ? <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -341,19 +330,16 @@ export default function Profile() {
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.05 * i }}
                         >
-                          <Link href={`/user/${f.login}`}>
-                            <a className="flex flex-col items-center gap-2 p-4 bg-[#161b22] border border-gray-800 rounded-lg hover:border-green-500 transition-all group">
-                              <img src={f.avatar_url} alt={f.login} className="w-16 h-16 rounded-full group-hover:scale-105 transition-transform" />
-                              <span className="text-xs text-gray-300 font-mono truncate w-full text-center">{f.login}</span>
-                            </a>
-                          </Link>
+                          <Link href={`/user/${f.login}`} className="flex flex-col items-center gap-2 p-4 bg-[#161b22] border border-gray-800 rounded-lg hover:border-green-500 transition-all group">
+  <img src={f.avatar_url} alt={f.login} className="w-16 h-16 rounded-full group-hover:scale-105 transition-transform" />
+  <span className="text-xs text-gray-300 font-mono truncate w-full text-center">{f.login}</span>
+</Link>
                         </motion.div>
                       ))}
                     </div>
                 }
               </TabsContent>
 
-              {/* Following Tab */}
               <TabsContent value="following" className="mt-4">
                 {followingQuery.isLoading
                   ? <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -371,12 +357,10 @@ export default function Profile() {
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.05 * i }}
                         >
-                          <Link href={`/user/${f.login}`}>
-                            <a className="flex flex-col items-center gap-2 p-4 bg-[#161b22] border border-gray-800 rounded-lg hover:border-green-500 transition-all group">
-                              <img src={f.avatar_url} alt={f.login} className="w-16 h-16 rounded-full group-hover:scale-105 transition-transform" />
-                              <span className="text-xs text-gray-300 font-mono truncate w-full text-center">{f.login}</span>
-                            </a>
-                          </Link>
+                          <Link href={`/user/${f.login}`} className="flex flex-col items-center gap-2 p-4 bg-[#161b22] border border-gray-800 rounded-lg hover:border-green-500 transition-all group">
+  <img src={f.avatar_url} alt={f.login} className="w-16 h-16 rounded-full group-hover:scale-105 transition-transform" />
+  <span className="text-xs text-gray-300 font-mono truncate w-full text-center">{f.login}</span>
+</Link>
                         </motion.div>
                       ))}
                     </div>
