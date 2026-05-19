@@ -210,7 +210,7 @@ if (userQuery.isError) {
             {repos.length > 0 && <LanguageBar repos={repos} />}
 
             <Tabs defaultValue="repos">
-              <TabsList className="bg-transparent border-b border-gray-800 rounded-none w-full justify-start gap-4 px-0 h-auto pb-0">
+              <TabsList className="bg-transparent border-b border-gray-800 rounded-none w-full justify-start gap-4 px-0 h-auto pb-0 overflow-x-auto flex-nowrap">
                 <TabsTrigger value="repos" className="rounded-none bg-transparent data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-green-500 data-[state=active]:text-white text-gray-400 pb-2">
                   Repositories ({user?.public_repos || 0})
                 </TabsTrigger>
